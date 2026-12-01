@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796110920258,
+      "tag": "0000_venuza_saas_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796110968788,
+      "tag": "0001_venuza_fk_indexes",
+      "breakpoints": true
+    }
+  ]
+}
