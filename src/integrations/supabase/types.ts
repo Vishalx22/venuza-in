@@ -22,6 +22,7 @@ export type Database = {
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           category?: string
@@ -45,19 +46,20 @@ export type Database = {
           actor_user_id: string | null
           business_id: string | null
           created_at: string
-          details: Json
+          details: NonNullable<Json>
           id: string
           outcome: string
           target_id: string
           target_type: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_email?: string
           actor_user_id?: string | null
           business_id?: string | null
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           id?: string
           outcome?: string
           target_id: string
@@ -69,7 +71,7 @@ export type Database = {
           actor_user_id?: string | null
           business_id?: string | null
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           id?: string
           outcome?: string
           target_id?: string
@@ -88,6 +90,7 @@ export type Database = {
           start_date: string
           venue_id: string
         }
+        ComputedFields: never
         Insert: {
           block_type?: Database["public"]["Enums"]["availability_block_type"]
           business_id: string
@@ -140,6 +143,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address_line_1?: string
           business_id: string
@@ -187,6 +191,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           business_id: string
           created_at?: string
@@ -240,6 +245,7 @@ export type Database = {
           verified_at: string | null
           verified_by: string | null
         }
+        ComputedFields: never
         Insert: {
           city?: string
           contact_email?: string
@@ -298,10 +304,12 @@ export type Database = {
           guest_count: number
           id: string
           message: string
+          response_note: string
           status: Database["public"]["Enums"]["enquiry_status"]
           updated_at: string
           venue_id: string
         }
+        ComputedFields: never
         Insert: {
           branch_id: string
           budget_max?: number | null
@@ -319,6 +327,7 @@ export type Database = {
           guest_count: number
           id?: string
           message?: string
+          response_note?: string
           status?: Database["public"]["Enums"]["enquiry_status"]
           updated_at?: string
           venue_id: string
@@ -340,6 +349,7 @@ export type Database = {
           guest_count?: number
           id?: string
           message?: string
+          response_note?: string
           status?: Database["public"]["Enums"]["enquiry_status"]
           updated_at?: string
           venue_id?: string
@@ -386,6 +396,7 @@ export type Database = {
           note: string
           to_status: Database["public"]["Enums"]["enquiry_status"]
         }
+        ComputedFields: never
         Insert: {
           business_id: string
           changed_at?: string
@@ -436,6 +447,7 @@ export type Database = {
           user_id: string
           venue_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           user_id: string
@@ -477,6 +489,7 @@ export type Database = {
           subscription_id: string
           verified_at: string | null
         }
+        ComputedFields: never
         Insert: {
           amount: number
           business_id: string
@@ -530,6 +543,7 @@ export type Database = {
           preferred_contact_method: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -569,6 +583,7 @@ export type Database = {
           updated_at: string
           venue_limit: number
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           analytics_access?: boolean
@@ -623,6 +638,7 @@ export type Database = {
           status: Database["public"]["Enums"]["subscription_status"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           business_id: string
           created_at?: string
@@ -677,6 +693,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -696,6 +713,7 @@ export type Database = {
           amenity_id: string
           venue_id: string
         }
+        ComputedFields: never
         Insert: {
           amenity_id: string
           venue_id: string
@@ -734,6 +752,7 @@ export type Database = {
           price_amount: number
           venue_id: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           business_id: string
@@ -797,6 +816,7 @@ export type Database = {
           updated_at: string
           venue_type: string
         }
+        ComputedFields: never
         Insert: {
           branch_id: string
           business_id: string
@@ -868,7 +888,7 @@ export type Database = {
         }
         Returns: boolean
       }
-      user_business_ids: { Args: never; Returns: string[] }
+      user_business_ids: { Args: Record<PropertyKey, never>; Returns: string[] }
     }
     Enums: {
       app_role: "superadmin" | "owner" | "branch_manager" | "staff" | "customer"

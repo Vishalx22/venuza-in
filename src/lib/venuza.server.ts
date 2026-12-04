@@ -90,7 +90,7 @@ export async function resolveBusinessEntitlements(businessId: string): Promise<{
   const { data: sub } = await supabaseAdmin
     .from("subscriptions")
     .select(
-      "id, status, plan_id, current_period_end, override_branch_limit, override_venue_limit, subscription_plans(name, code, price_amount, billing_interval, branch_limit, venue_limit, staff_limit, analytics_access, featured_listing_access)",
+      "id, status, plan_id, grace_until, current_period_end, override_branch_limit, override_venue_limit, subscription_plans(name, code, price_amount, billing_interval, branch_limit, venue_limit, staff_limit, analytics_access, featured_listing_access)",
     )
     .eq("business_id", businessId)
     .order("created_at", { ascending: false })
@@ -103,7 +103,7 @@ export async function resolveBusinessEntitlements(businessId: string): Promise<{
 
   const plan = sub.subscription_plans;
   const entitlements = evaluateEntitlements({
-    subscriptionStatus: sub.status,
+    subscriptionStatus: new Date(sub.grace_until ?? sub.current_period_end).getTime() < Date.now() ? "expired" : sub.status,
     planBranchLimit: plan.branch_limit,
     planVenueLimit: plan.venue_limit,
     planStaffLimit: plan.staff_limit,

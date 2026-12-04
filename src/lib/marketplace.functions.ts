@@ -172,15 +172,6 @@ export const submitEnquiry = createServerFn({ method: "POST" })
       throw new Error(insErr?.message ?? "Failed to submit enquiry.");
     }
 
-    await supabase.from("enquiry_status_history").insert({
-      business_id: venue.business_id,
-      enquiry_id: enquiry.id,
-      from_status: null,
-      to_status: "submitted",
-      changed_by: userId,
-      note: "Enquiry submitted from Customer Marketplace.",
-    });
-
     return enquiry;
   });
 
