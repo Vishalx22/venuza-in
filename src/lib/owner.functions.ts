@@ -360,20 +360,10 @@ export const updateEnquiryStatus = createServerFn({ method: "POST" })
 
     const { error: updErr } = await context.supabase
       .from("enquiries")
-      .update({ status: data.to_status })
+      .update({ status: data.to_status, response_note: data.note })
       .eq("id", current.id)
       .eq("business_id", data.business_id);
     if (updErr) throw new Error(updErr.message);
-
-    const { error: histErr } = await context.supabase.from("enquiry_status_history").insert({
-      business_id: data.business_id,
-      enquiry_id: current.id,
-      from_status: fromStatus,
-      to_status: data.to_status,
-      changed_by: context.userId,
-      note: data.note,
-    });
-    if (histErr) throw new Error(histErr.message);
 
     return { ok: true, status: data.to_status };
   });
@@ -431,61 +421,7 @@ export const switchOwnerPlanSandbox = createServerFn({ method: "POST" })
     z.object({ business_id: z.string().uuid(), plan_id: z.string().uuid() }).parse(data),
   )
   .handler(async ({ data, context }) => {
-    const { assertBusinessMember, writeAuditLog } = await import("./venuza.server");
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { assertBusinessMember } = await import("./venuza.server");
     await assertBusinessMember(context.supabase, context.userId, data.business_id);
-
-    const { data: plan, error: pErr } = await supabaseAdmin
-      .from("subscription_plans")
-      .select("*")
-      .eq("id", data.plan_id)
-      .eq("active", true)
-      .maybeSingle();
-    if (pErr || !plan) throw new Error("Selected plan is unavailable.");
-
-    const periodDays = plan.billing_interval === "annual" ? 365 : 30;
-    const { data: sub, error: sErr } = await supabaseAdmin
-      .from("subscriptions")
-      .insert({
-        business_id: data.business_id,
-        plan_id: plan.id,
-        status: "active",
-        current_period_start: new Date().toISOString(),
-        current_period_end: new Date(Date.now() + periodDays * 86400 * 1000).toISOString(),
-        notes: "Activated via pilot sandbox checkout.",
-      })
-      .select()
-      .single();
-    if (sErr || !sub) throw new Error(sErr?.message ?? "Failed to update subscription.");
-
-    const txSuffix = `${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
-    await supabaseAdmin.from("payment_transactions").insert({
-      business_id: data.business_id,
-      subscription_id: sub.id,
-      provider: "razorpay_sandbox",
-      provider_order_id: `order_sbx_${txSuffix}`,
-      provider_payment_id: `pay_sbx_${txSuffix}`,
-      amount: plan.price_amount,
-      currency_code: plan.currency_code,
-      status: "verified_sandbox",
-      verified_at: new Date().toISOString(),
-    });
-
-    const { data: profile } = await context.supabase
-      .from("profiles")
-      .select("email")
-      .eq("id", context.userId)
-      .maybeSingle();
-
-    await writeAuditLog({
-      actorUserId: context.userId,
-      actorEmail: profile?.email ?? "",
-      businessId: data.business_id,
-      action: "subscription.plan_switched_sandbox",
-      targetType: "subscription",
-      targetId: sub.id,
-      details: { plan_code: plan.code, amount_inr: Number(plan.price_amount) },
-    });
-
-    return { subscription: sub, plan };
+    throw new Error("Online subscription payments are not connected yet. Contact the platform administrator to arrange your plan.");
   });

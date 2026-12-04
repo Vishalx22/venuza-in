@@ -40,7 +40,7 @@ function OwnerSubscriptionPage() {
     try {
       await switchFn({ data: { business_id: bizId, plan_id: planId } });
       await queryClient.invalidateQueries({ queryKey: ["owner", "workspace"] });
-      toast.success("Subscription updated via pilot sandbox checkout.");
+      toast.success("Plan change requested.");
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Could not change plan");
     } finally {
@@ -54,7 +54,7 @@ function OwnerSubscriptionPage() {
         <div>
           <h1 className="font-display text-3xl font-semibold">Subscription & Entitlements</h1>
           <p className="text-sm text-muted-foreground">
-            Plan limits are enforced server-side. Pilot mode records sandbox transactions—live Razorpay gateway integration can be connected before commercial launch.
+            Plan limits are enforced server-side. Online payments are not connected. Contact the platform administrator to arrange a plan change.
           </p>
         </div>
         {data.subscription && <StatusBadge status={data.subscription.status} />}
@@ -124,7 +124,7 @@ function OwnerSubscriptionPage() {
                   disabled={isCurrent || busyPlanId === plan.id}
                   onClick={() => void handleSwitchPlan(plan.id)}
                 >
-                  {isCurrent ? "Current Plan" : busyPlanId === plan.id ? "Activating..." : "Activate (Pilot Sandbox)"}
+                  {isCurrent ? "Current Plan" : busyPlanId === plan.id ? "Activating..." : "Arrange Plan Change"}
                 </Button>
               </CardContent>
             </Card>
