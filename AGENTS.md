@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application structure
+- Keep public and authenticated screens in TanStack file routes and domain behavior in feature modules and `src/lib/*.functions.ts`; this preserves routing and server boundaries.
+- Privileged actions must verify database roles before using the server-only admin client; browser navigation is not authorization.
+- Enforce tenant ownership, plan quotas and atomic enquiry history in database triggers; direct API requests must obey the same rules as the UI.
+- Keep generated pilot imagery and accounts separate from production claims, and never activate a paid plan without a verified provider transaction.
+- Keep credential-bearing user manuals in private Files, never in public app assets or source control.
