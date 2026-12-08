@@ -1,4 +1,4 @@
-# Mobile Working 
+// Mobile viewport detection.
 import * as React from "react";
 
 const MOBILE_BREAKPOINT = 768;
