@@ -1,4 +1,5 @@
-import { createFileRoute, Link, Outlet, useRouterState } from "@tanstack/react-router";
+import { createFileRoute, Link, Outlet, redirect, useRouterState } from "@tanstack/react-router";
+import { supabase } from "@/integrations/supabase/client";
 import {
   Building2,
   ClipboardCheck,
@@ -16,6 +17,10 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 export const Route = createFileRoute("/_authenticated/admin")({
+  beforeLoad: async ({ context }) => {
+    const { data } = await supabase.rpc("has_role", { _user_id: context.authUser.id, _role: "superadmin" });
+    if (!data) throw redirect({ to: "/console" });
+  },
   component: AdminPortalLayout,
 });
 

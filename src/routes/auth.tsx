@@ -23,9 +23,9 @@ export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
       { title: "Sign In — Venuza" },
-      { name: "description", content: "Sign in to Venuza Customer Marketplace, Venue Owner Portal, or Superadmin Portal." },
+      { name: "description", content: "Sign in to Venuza Customer Marketplace, Venue Owner Portal." },
       { property: "og:title", content: "Sign In — Venuza" },
-      { property: "og:description", content: "Access your Venuza event enquiries, venue business portal, or admin dashboard." },
+      { property: "og:description", content: "Access your Venuza event enquiries or venue business portal." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -165,7 +165,7 @@ function AuthPage() {
           <CardHeader className="space-y-1">
             <CardTitle className="font-display text-2xl">Welcome to Venuza</CardTitle>
             <CardDescription>
-              Sign in to manage venue enquiries, run your business portal, or administer the platform.
+              Sign in to manage venue enquiries or run your business portal.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-5">

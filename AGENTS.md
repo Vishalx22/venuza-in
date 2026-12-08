@@ -35,3 +35,4 @@ use the editor.
 - Enforce tenant ownership, plan quotas and atomic enquiry history in database triggers; direct API requests must obey the same rules as the UI.
 - Keep generated pilot imagery and accounts separate from production claims, and never activate a paid plan without a verified provider transaction.
 - Keep credential-bearing user manuals in private Files, never in public app assets or source control.
+- Superadmins sign in only at `/console` (separate operator page, noindex); `/admin` redirects there unless the database role check passes, keeping operator access off the public sign-in.
