@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "sdk_version": "3.6.2",
+  "path": "/mcp",
+  "auth": {
+    "type": "oauth",
+    "issuer": "https://ywybswpaglawboqszbox.supabase.co/auth/v1",
+    "accepted_audiences": [
+      "authenticated"
+    ]
+  },
+  "mcp": {
+    "server": {
+      "name": "venuza-in",
+      "version": "0.1.0",
+      "title": "Venuza In"
+    },
+    "tools": [
+      {
+        "name": "search_venues",
+        "title": "Search venues",
+        "description": "Search published Venuza venues by text, locality and guest count.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "query": {
+              "description": "Text to match in venue name.",
+              "type": "string",
+              "maxLength": 100
+            },
+            "locality": {
+              "description": "Locality, e.g. Hinjewadi.",
+              "type": "string",
+              "maxLength": 80
+            },
+            "min_guests": {
+              "description": "Minimum guests the venue must hold.",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10000
+            }
+          },
+          "additionalProperties": false
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_enquiries",
+        "title": "List enquiries",
+        "description": "List venue enquiries you can see: your own as a customer, or your business's as a venue owner.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "status": {
+              "description": "Only enquiries with this status.",
+              "type": "string",
+              "enum": [
+                "submitted",
+                "viewed",
+                "responded",
+                "site_visit_requested",
+                "negotiation",
+                "booking_confirmed",
+                "closed"
+              ]
+            },
+            "limit": {
+              "description": "Maximum rows, default 25.",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          "additionalProperties": false
+        },
+        "outputSchema": null
+      }
+    ]
+  }
+}

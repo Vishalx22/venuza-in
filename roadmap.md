@@ -13,4 +13,8 @@
 - [x] Verify customer enquiry creation/readback, owner status/note persistence, Starter branch denial, Superadmin verification/audit, mobile width
 - [x] Generate and inspect both private DOCX manuals, two pages each, with five pilot account credentials
 - [x] Record architecture rules in AGENTS.md
-- [ ] Live payments and production launch: blocked on approved commercial pricing/terms, provider setup and production security/operations acceptance; synthetic historical payments are not receipts
+- [ ] Live payments and production launch: blocked on approved commercial pricing/terms, provider setup and production security/operations acceptance; synthetic historical payments are not receipts- [x] Separate Superadmin console sign-in at /console with fresh credentials
+- [ ] Wider production readiness (live payments, custom domain, real listings, email delivery check): waits on user decisions/providers
+
+- [x] Add protected MCP venue search and enquiry reading, consent return flow, browser-local venue reading; manifest generated, anonymous rejection and mocked consent actions checked.
+- [ ] External assistant connection: requires publishing and a real client authorization round trip.
