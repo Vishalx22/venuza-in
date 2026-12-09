@@ -30,7 +30,7 @@
           "type": "object",
           "properties": {
             "query": {
-              "description": "Text to match in venue name or description.",
+              "description": "Text to match in venue name.",
               "type": "string",
               "maxLength": 100
             },
@@ -83,53 +83,6 @@
               "maximum": 100
             }
           },
-          "additionalProperties": false
-        },
-        "outputSchema": null
-      },
-      {
-        "name": "update_enquiry_status",
-        "title": "Update enquiry status",
-        "description": "Move one of your business's enquiries to a new status, with an optional note to the customer.",
-        "annotations": {
-          "readOnlyHint": false,
-          "destructiveHint": false,
-          "idempotentHint": true,
-          "openWorldHint": false
-        },
-        "inputSchema": {
-          "$schema": "https://json-schema.org/draft/2020-12/schema",
-          "type": "object",
-          "properties": {
-            "enquiry_id": {
-              "type": "string",
-              "format": "uuid",
-              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
-              "description": "Enquiry ID from list_enquiries."
-            },
-            "to_status": {
-              "type": "string",
-              "enum": [
-                "submitted",
-                "viewed",
-                "responded",
-                "site_visit_requested",
-                "negotiation",
-                "booking_confirmed",
-                "closed"
-              ],
-              "description": "New status."
-            },
-            "note": {
-              "description": "Response note.",
-              "type": "string",
-              "maxLength": 1000
-            }
-          },
-          "required": [
-            "enquiry_id",
-            "to_status"
-          ],
           "additionalProperties": false
         },
         "outputSchema": null

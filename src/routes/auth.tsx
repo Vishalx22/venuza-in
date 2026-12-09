@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { LovableMark } from "@lovable.dev/cloud-auth-js/react";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
+import { oauthReturnPath } from "@/lib/oauth-return-path";
 import { useAuth } from "@/features/auth/auth-context";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { Button } from "@/components/ui/button";
@@ -33,20 +34,6 @@ export const Route = createFileRoute("/auth")({
   component: AuthPage,
 });
 
-function safeSameOriginPath(raw?: string): string | null {
-  if (!raw) return null;
-  if (raw.startsWith("/") && !raw.startsWith("//")) return raw;
-  try {
-    const u = new URL(raw);
-    if (typeof window !== "undefined" && u.origin === window.location.origin) {
-      return `${u.pathname}${u.search}${u.hash}`;
-    }
-  } catch {
-    return null;
-  }
-  return null;
-}
-
 function AuthPage() {
   const search = Route.useSearch();
   const navigate = useNavigate();
@@ -62,7 +49,7 @@ function AuthPage() {
 
   useEffect(() => {
     if (loading || !user) return;
-    const safeTarget = safeSameOriginPath(search.redirect);
+    const safeTarget = search.redirect ? oauthReturnPath(search.redirect) : null;
     if (safeTarget && safeTarget !== "/auth") {
       void navigate({ to: safeTarget, replace: true });
       return;
@@ -107,7 +94,7 @@ function AuthPage() {
         email: email.trim(),
         password,
         options: {
-          emailRedirectTo: window.location.origin,
+          emailRedirectTo: new URL(oauthReturnPath(search.redirect), window.location.origin).href,
           data: { full_name: fullName.trim(), phone: phone.trim() },
         },
       });
@@ -147,7 +134,7 @@ function AuthPage() {
 
   async function handleSocial(provider: "google" | "lovable") {
     const result = await lovable.auth.signInWithOAuth(provider, {
-      redirect_uri: window.location.origin,
+      redirect_uri: new URL(`/auth?redirect=${encodeURIComponent(oauthReturnPath(search.redirect))}`, window.location.origin).href,
     });
     if (result.error) {
       toast.error(result.error.message || "Social sign-in failed");

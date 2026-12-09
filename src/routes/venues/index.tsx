@@ -1,3 +1,5 @@
+import { useWebMCP } from "use-webmcp-tool";
+import { runWebMCPTool } from "@/lib/webmcp-telemetry";
 import { useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQuery, useSuspenseQuery, queryOptions } from "@tanstack/react-query";
@@ -67,6 +69,17 @@ function VenuesDirectoryPage() {
   });
 
   const [keyword, setKeyword] = useState(search.q ?? "");
+
+  useWebMCP({
+    name: "read_visible_venues",
+    description: "Read the venues currently shown in this directory, respecting the active filters.",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    annotations: { readOnlyHint: true, untrustedContentHint: true },
+    execute: () => runWebMCPTool("read_visible_venues", () => {
+      if (isFetching) return "Venue results are loading. Try again when loading finishes.";
+      return venues.length ? venues.map((v) => `${v.id}: ${v.name}; ${v.branches?.locality ?? ""}; capacity ${v.max_capacity}`).join("\n") : "No venues match the current filters.";
+    }),
+  });
 
   function updateFilter(patch: Partial<z.infer<typeof venuesSearchSchema>>) {
     const next = { ...search, ...patch };

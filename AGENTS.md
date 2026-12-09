@@ -36,3 +36,7 @@ use the editor.
 - Keep generated pilot imagery and accounts separate from production claims, and never activate a paid plan without a verified provider transaction.
 - Keep credential-bearing user manuals in private Files, never in public app assets or source control.
 - Superadmins sign in only at `/console` (separate operator page, noindex); `/admin` redirects there unless the database role check passes, keeping operator access off the public sign-in.
+
+- Keep remote MCP tools in `src/lib/mcp/`, protected by delegated OAuth and caller-scoped RLS clients; never use admin credentials there. Start integrations with read-only capabilities.
+- Preserve validated local consent return paths through password, registration and social sign-in; social callbacks return via the public auth page before navigating.
+- Register browser-local tools only in their owning screen, using `use-webmcp-tool` and static-name telemetry, so unmounting removes access.
