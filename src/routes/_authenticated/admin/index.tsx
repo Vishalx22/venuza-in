@@ -29,8 +29,9 @@ function AdminOverviewPage() {
   const { kpis } = data;
 
   return (
-    <div className="space-y-6">
-      <div>
+    <div className="space-y-7">
+      <div data-slot="workspace-heading">
+        <p className="eyebrow mb-2">Your platform at a glance</p>
         <h1 className="font-display text-3xl font-semibold">Platform Operations Overview</h1>
         <p className="text-sm text-muted-foreground">Pune & Pimpri-Chinchwad marketplace metrics and operational queues.</p>
       </div>
@@ -39,10 +40,10 @@ function AdminOverviewPage() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardDescription>Verified Businesses</CardDescription>
-            <Building2 className="h-4 w-4 text-muted-foreground" />
+            <Building2 className="h-9 w-9 rounded-xl bg-accent p-2 text-primary" />
           </CardHeader>
           <CardContent>
-            <p className="text-2xl font-semibold">{kpis.verifiedBusinesses} / {kpis.totalBusinesses}</p>
+            <p className="text-3xl font-semibold tracking-tight">{kpis.verifiedBusinesses} / {kpis.totalBusinesses}</p>
             <p className="text-xs text-muted-foreground">{kpis.pendingVerifications} pending verification</p>
           </CardContent>
         </Card>
@@ -50,10 +51,10 @@ function AdminOverviewPage() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardDescription>Published Venues</CardDescription>
-            <ClipboardCheck className="h-4 w-4 text-muted-foreground" />
+            <ClipboardCheck className="h-9 w-9 rounded-xl bg-accent p-2 text-primary" />
           </CardHeader>
           <CardContent>
-            <p className="text-2xl font-semibold">{kpis.publishedVenues}</p>
+            <p className="text-3xl font-semibold tracking-tight">{kpis.publishedVenues}</p>
             <p className="text-xs text-muted-foreground">{kpis.pendingModeration} awaiting moderation</p>
           </CardContent>
         </Card>
@@ -61,10 +62,10 @@ function AdminOverviewPage() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardDescription>Total Enquiries</CardDescription>
-            <Inbox className="h-4 w-4 text-muted-foreground" />
+            <Inbox className="h-9 w-9 rounded-xl bg-accent p-2 text-primary" />
           </CardHeader>
           <CardContent>
-            <p className="text-2xl font-semibold">{kpis.totalEnquiries}</p>
+            <p className="text-3xl font-semibold tracking-tight">{kpis.totalEnquiries}</p>
             <p className="text-xs text-muted-foreground">Across {kpis.totalBranches} active branches</p>
           </CardContent>
         </Card>
@@ -72,10 +73,10 @@ function AdminOverviewPage() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardDescription>Active MRR</CardDescription>
-            <IndianRupee className="h-4 w-4 text-muted-foreground" />
+            <IndianRupee className="h-9 w-9 rounded-xl bg-accent p-2 text-primary" />
           </CardHeader>
           <CardContent>
-            <p className="text-2xl font-semibold">{formatINR(kpis.activeMrr)}</p>
+            <p className="text-3xl font-semibold tracking-tight">{formatINR(kpis.activeMrr)}</p>
             <p className="text-xs text-muted-foreground">{kpis.payingBusinesses} active paying tenants</p>
           </CardContent>
         </Card>

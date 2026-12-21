@@ -147,12 +147,13 @@ function VenueDetailPage() {
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_400px]">
           <div className="space-y-8">
-            <div className="overflow-hidden rounded-xl border border-border">
+            <div className="overflow-hidden rounded-3xl border border-border">
               <img
                 src={getVenueImageSrc(venue.cover_image_key)}
                 alt={venue.name}
                 width={1280}
                 height={896}
+                fetchPriority="high"
                 className="aspect-[16/10] w-full object-cover"
               />
             </div>
@@ -162,7 +163,7 @@ function VenueDetailPage() {
                 <Badge variant="secondary">{venue.venue_type}</Badge>
                 <Badge variant="outline">Verified Business: {venue.businesses?.display_name}</Badge>
               </div>
-              <h1 className="font-display text-4xl font-semibold tracking-tight">{venue.name}</h1>
+              <h1 className="section-title text-4xl sm:text-5xl">{venue.name}</h1>
               <div className="flex flex-wrap gap-5 text-sm text-muted-foreground">
                 <span className="flex items-center gap-1.5">
                   <MapPin className="h-4 w-4 text-primary" />
@@ -177,7 +178,7 @@ function VenueDetailPage() {
             </div>
 
             <div className="space-y-3 border-t border-border pt-6">
-              <h2 className="font-display text-2xl font-semibold">Amenities & Facilities</h2>
+              <h2 className="font-editorial text-3xl font-medium">Amenities & Facilities</h2>
               <div className="flex flex-wrap gap-2">
                 {amenitiesList.map((am) => (
                   <Badge key={am.id} variant="secondary" className="px-3 py-1 text-sm font-normal">
@@ -189,7 +190,7 @@ function VenueDetailPage() {
 
             <div className="space-y-4 border-t border-border pt-6">
               <div>
-                <h2 className="font-display text-2xl font-semibold">Indicative Packages</h2>
+                <h2 className="font-editorial text-3xl font-medium">Indicative Packages</h2>
                 <p className="text-sm text-muted-foreground">
                   Indicative INR pricing shown for planning only. Final quotes and availability are confirmed directly by the venue owner.
                 </p>
@@ -216,7 +217,7 @@ function VenueDetailPage() {
 
             {(venue.availability_blocks?.length ?? 0) > 0 && (
               <div className="space-y-3 border-t border-border pt-6">
-                <h2 className="font-display text-2xl font-semibold">Informational Availability Notes</h2>
+                <h2 className="font-editorial text-3xl font-medium">Informational Availability Notes</h2>
                 <p className="text-xs text-muted-foreground">
                   Owner-maintained informational holds. Dates not listed here are not automatically reserved—always confirm with the owner.
                 </p>
@@ -238,7 +239,7 @@ function VenueDetailPage() {
           </div>
 
           <aside className="lg:sticky lg:top-24 lg:self-start">
-            <Card>
+            <Card className="border-t-4 border-t-primary shadow-sm">
               <CardHeader>
                 <CardTitle className="font-display text-2xl">Send Event Enquiry</CardTitle>
                 <CardDescription>

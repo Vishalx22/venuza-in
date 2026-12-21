@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { ShieldCheck } from "lucide-react";
+import { heroCourtyard } from "@/lib/venue-images";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { z } from "zod";
 import { toast } from "sonner";
@@ -147,15 +149,16 @@ function AuthPage() {
   return (
     <div className="min-h-screen bg-background">
       <SiteHeader />
-      <main className="mx-auto flex max-w-md flex-col justify-center px-4 py-14 sm:px-6">
-        <Card>
-          <CardHeader className="space-y-1">
-            <CardTitle className="font-display text-2xl">Welcome to Venuza</CardTitle>
+      <main className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-10 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:py-16">
+        <div className="hidden lg:block"><p className="eyebrow">Your next occasion starts here</p><h1 className="section-title mt-5 text-5xl">Beautiful spaces.<br /><span className="italic text-primary">Better connections.</span></h1><p className="mt-5 max-w-md text-sm leading-7 text-muted-foreground">Keep your favourite venues, event enquiries, and business conversations together. One account, endless possibilities.</p><div className="relative mt-8 aspect-[4/3] overflow-hidden rounded-3xl"><img src={heroCourtyard} alt="A warmly lit Pune venue courtyard" width={1536} height={896} fetchPriority="high" className="h-full w-full object-cover" /><div className="hero-scrim absolute inset-0" /><p className="absolute bottom-6 left-6 flex items-center gap-2 text-xs font-medium text-hero-foreground"><ShieldCheck className="h-4 w-4" />Verified venues. Direct enquiries.</p></div></div>
+        <Card className="mx-auto w-full max-w-md border-border/70 shadow-sm">
+          <CardHeader className="space-y-2 p-7 pb-4">
+            <CardTitle className="font-display text-3xl tracking-tight">Welcome to Venuza</CardTitle>
             <CardDescription>
               Sign in to manage venue enquiries or run your business portal.
             </CardDescription>
           </CardHeader>
-          <CardContent className="space-y-5">
+          <CardContent className="space-y-6 p-7 pt-0">
             {confirmationSent ? (
               <div className="rounded-lg border border-border bg-secondary/50 p-4 text-sm">
                 <p className="font-medium text-foreground">Check your email to confirm</p>
@@ -287,7 +290,7 @@ function AuthPage() {
                     <Button
                       type="button"
                       variant="outline"
-                      className="w-full justify-center gap-2.5 bg-card text-foreground"
+                      className="w-full justify-center gap-2.5 border-google-border bg-google-background px-3 font-medium text-google-foreground hover:bg-google-background/90"
                       onClick={() => void handleSocial("google")}
                     >
                       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" className="h-[18px] w-[18px]" aria-hidden="true">

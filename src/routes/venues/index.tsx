@@ -96,8 +96,9 @@ function VenuesDirectoryPage() {
     <div className="min-h-screen bg-background">
       <SiteHeader />
       <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-2 border-b border-border pb-6">
-          <h1 className="font-display text-4xl font-semibold tracking-tight">
+        <div className="flex flex-col gap-3 pb-8">
+          <p className="eyebrow">Find your perfect space</p>
+          <h1 className="section-title text-4xl sm:text-5xl">
             Pune & PCMC Venues
           </h1>
           <p className="text-muted-foreground">
@@ -105,13 +106,15 @@ function VenuesDirectoryPage() {
           </p>
         </div>
 
-        <section className="mt-6 grid grid-cols-1 gap-3 rounded-xl border border-border bg-card p-4 sm:grid-cols-2 lg:grid-cols-6">
+        <div className="grid items-start gap-7 lg:grid-cols-[260px_minmax(0,1fr)]">
+        <section aria-label="Venue filters" className="grid grid-cols-1 gap-5 rounded-2xl border border-border bg-card p-5 sm:grid-cols-2 lg:sticky lg:top-24 lg:grid-cols-1">
+          <div className="flex items-center justify-between border-b border-border pb-4 sm:col-span-2 lg:col-span-1"><h2 className="text-sm font-semibold">Refine your search</h2><Search className="h-4 w-4 text-primary" /></div>
           <form
             onSubmit={(e) => {
               e.preventDefault();
               updateFilter({ q: keyword.trim() || undefined });
             }}
-            className="sm:col-span-2 lg:col-span-2"
+            className="sm:col-span-2 lg:col-span-1"
           >
             <Label htmlFor="search-q" className="text-xs text-muted-foreground">Search keyword</Label>
             <div className="mt-1 flex gap-2">
@@ -222,9 +225,9 @@ function VenuesDirectoryPage() {
           </div>
         </section>
 
-        <section className="mt-8">
+        <section aria-label="Venue results" className="min-w-0">
           {isFetching && venues.length === 0 ? (
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-2">
               {[1, 2, 3].map((i) => (
                 <div key={i} className="h-80 animate-pulse rounded-xl bg-muted" />
               ))}
@@ -237,13 +240,14 @@ function VenuesDirectoryPage() {
               </p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-2">
               {(venues as unknown as MarketplaceVenueItem[]).map((venue) => (
                 <VenueCard key={venue.id} venue={venue} />
               ))}
             </div>
           )}
         </section>
+        </div>
       </main>
       <SiteFooter />
     </div>

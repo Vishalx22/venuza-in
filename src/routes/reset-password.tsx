@@ -69,9 +69,10 @@ function ResetPasswordPage() {
     <div className="min-h-screen bg-background">
       <SiteHeader />
       <main className="mx-auto max-w-md px-4 py-16">
-        <Card>
+        <p className="eyebrow mb-4 text-center">Account security</p>
+        <Card className="shadow-sm">
           <CardHeader>
-            <CardTitle className="font-display text-2xl">Set a new password</CardTitle>
+            <CardTitle className="font-display text-3xl tracking-tight">Set a new password</CardTitle>
             <CardDescription>
               {hasRecovery
                 ? "Choose a strong new password for your Venuza account."

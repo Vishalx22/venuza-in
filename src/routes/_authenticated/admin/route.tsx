@@ -64,17 +64,17 @@ function AdminPortalLayout() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-background lg:flex-row">
-      <aside className="w-full shrink-0 border-b border-sidebar-border bg-sidebar text-sidebar-foreground lg:w-64 lg:border-b-0 lg:border-r">
-        <div className="border-b border-sidebar-border px-5 py-4">
-          <Link to="/" className="flex items-center gap-2 font-display text-xl font-semibold text-sidebar-foreground">
+    <div className="flex min-h-screen flex-col bg-workspace lg:flex-row">
+      <aside className="flex w-full shrink-0 flex-col border-b border-sidebar-border bg-sidebar text-sidebar-foreground lg:sticky lg:top-0 lg:h-screen lg:w-64 lg:border-b-0 lg:border-r">
+        <div className="border-b border-sidebar-border px-6 py-6">
+          <Link to="/" className="flex items-center gap-2 font-editorial text-3xl font-semibold tracking-[-0.05em] text-sidebar-foreground">
             <ShieldCheck className="h-5 w-5 text-sidebar-primary" />
             Venuza Admin
           </Link>
           <p className="mt-0.5 text-xs text-sidebar-foreground/70">Superadmin Operations</p>
         </div>
 
-        <nav className="flex gap-1 overflow-x-auto p-3 lg:flex-col">
+        <nav className="flex gap-1.5 overflow-x-auto px-3 py-5 lg:flex-col">
           {ADMIN_NAV.map((item) => {
             const Icon = item.icon;
             const active = item.exact ? pathname === item.to : pathname.startsWith(item.to);
@@ -82,9 +82,9 @@ function AdminPortalLayout() {
               <Link
                 key={item.to}
                 to={item.to}
-                className={`flex shrink-0 items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+                className={`flex shrink-0 items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium transition-colors ${
                   active
-                    ? "bg-sidebar-accent text-sidebar-accent-foreground"
+                    ? "bg-sidebar-accent text-sidebar-accent-foreground shadow-xs"
                     : "text-sidebar-foreground/75 hover:bg-sidebar-accent/60 hover:text-sidebar-foreground"
                 }`}
               >
@@ -108,8 +108,12 @@ function AdminPortalLayout() {
         </div>
       </aside>
 
-      <main className="min-w-0 flex-1 p-4 sm:p-6 lg:p-8">
-        <div className="mx-auto max-w-6xl">
+      <main className="workspace-main min-w-0 flex-1">
+        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-border bg-card px-4 py-4 sm:px-6 lg:px-8">
+          <div className="min-w-0"><p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">Platform workspace</p><p className="mt-1 truncate text-sm font-medium">{ADMIN_NAV.find((item) => item.exact ? pathname === item.to : pathname.startsWith(item.to))?.label ?? "Overview"}</p></div>
+          <div className="flex items-center gap-3"><span className="hidden max-w-60 truncate text-xs text-muted-foreground sm:inline">{profile?.full_name || profile?.email}</span><Button asChild variant="outline" size="sm"><Link to="/venues"><Store className="h-4 w-4" /><span className="hidden sm:inline">Marketplace</span></Link></Button><Button variant="ghost" size="icon" className="lg:hidden" aria-label="Sign out" onClick={() => void signOut()}><LogOut /></Button></div>
+        </div>
+        <div className="mx-auto max-w-6xl p-4 sm:p-6 lg:p-8">
           <Outlet />
         </div>
       </main>

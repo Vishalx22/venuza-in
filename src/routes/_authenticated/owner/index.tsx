@@ -29,9 +29,10 @@ function OwnerOverviewPage() {
   const confirmedCount = data.enquiries.filter((e) => e.status === "booking_confirmed").length;
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="space-y-7">
+      <div data-slot="workspace-heading" className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
         <div>
+          <p className="eyebrow mb-2">Your business at a glance</p>
           <h1 className="font-display text-3xl font-semibold">{data.business.display_name}</h1>
           <p className="text-sm text-muted-foreground">
             Tenant overview • {data.business.locality}, {data.business.city}
@@ -59,10 +60,10 @@ function OwnerOverviewPage() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardDescription>Active Branches</CardDescription>
-            <GitBranch className="h-4 w-4 text-muted-foreground" />
+            <GitBranch className="h-9 w-9 rounded-xl bg-accent p-2 text-primary" />
           </CardHeader>
           <CardContent>
-            <p className="text-2xl font-semibold">
+            <p className="text-3xl font-semibold tracking-tight">
               {data.branches.length} / {data.entitlements.branchLimit}
             </p>
             <p className="text-xs text-muted-foreground">Plan: {data.subscription?.plan_name ?? "Starter"}</p>
@@ -72,10 +73,10 @@ function OwnerOverviewPage() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardDescription>Published Venues</CardDescription>
-            <MapPin className="h-4 w-4 text-muted-foreground" />
+            <MapPin className="h-9 w-9 rounded-xl bg-accent p-2 text-primary" />
           </CardHeader>
           <CardContent>
-            <p className="text-2xl font-semibold">
+            <p className="text-3xl font-semibold tracking-tight">
               {publishedCount} / {data.venues.length}
             </p>
             <p className="text-xs text-muted-foreground">Quota: up to {data.entitlements.venueLimit} listings</p>
@@ -85,10 +86,10 @@ function OwnerOverviewPage() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardDescription>Active Enquiries</CardDescription>
-            <Inbox className="h-4 w-4 text-muted-foreground" />
+            <Inbox className="h-9 w-9 rounded-xl bg-accent p-2 text-primary" />
           </CardHeader>
           <CardContent>
-            <p className="text-2xl font-semibold">{openEnquiries}</p>
+            <p className="text-3xl font-semibold tracking-tight">{openEnquiries}</p>
             <p className="text-xs text-muted-foreground">{data.enquiries.length} total received</p>
           </CardContent>
         </Card>
@@ -96,10 +97,10 @@ function OwnerOverviewPage() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardDescription>Owner-Confirmed</CardDescription>
-            <Building2 className="h-4 w-4 text-muted-foreground" />
+            <Building2 className="h-9 w-9 rounded-xl bg-accent p-2 text-primary" />
           </CardHeader>
           <CardContent>
-            <p className="text-2xl font-semibold">{confirmedCount}</p>
+            <p className="text-3xl font-semibold tracking-tight">{confirmedCount}</p>
             <p className="text-xs text-muted-foreground">Reported direct bookings</p>
           </CardContent>
         </Card>
