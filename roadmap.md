@@ -18,3 +18,5 @@
 
 - [x] Add protected MCP venue search and enquiry reading, consent return flow, browser-local venue reading; manifest generated, anonymous rejection and mocked consent actions checked.
 - [ ] External assistant connection: requires publishing and a real client authorization round trip.
+
+- [ ] Refresh the entire visual experience: marketplace, sign-in, tenant and Superadmin workspaces; check desktop and mobile.

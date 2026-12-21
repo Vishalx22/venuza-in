@@ -40,8 +40,9 @@ function CustomerAccountPage() {
       <SiteHeader />
       <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-4 border-b border-border pb-6 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h1 className="font-display text-3xl font-semibold">
+          <div className="min-w-0">
+            <p className="eyebrow mb-3">Your personal workspace</p>
+            <h1 className="font-editorial text-4xl font-medium tracking-tight">
               Welcome, {profile?.full_name || user?.email}
             </h1>
             <p className="mt-1 text-sm text-muted-foreground">
@@ -111,7 +112,7 @@ function CustomerAccountPage() {
                     </div>
                     {enq.message && <p className="text-sm text-foreground">{enq.message}</p>}
                     {(enq.enquiry_status_history?.length ?? 0) > 0 && (
-                      <div className="rounded-lg bg-secondary/40 p-3">
+                      <div className="rounded-xl border border-border/60 bg-secondary/40 p-4">
                         <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                           Status Timeline
                         </p>
