@@ -54,29 +54,20 @@ The application follows a modular and maintainable folder structure.
 ```text
 Venuza-In/
 │
-├── public/
-│   ├── assets/
-│   └── favicon.ico
+├── frontend/
+│   ├── public/
+│   └── src/
+│       ├── routes/
+│       ├── features/
+│       ├── components/
+│       └── lib/
 │
-├── src/
-│   ├── assets/
-│   ├── components/
-│   ├── layouts/
-│   ├── pages/
-│   │   ├── auth/
-│   │   ├── superadmin/
-│   │   └── tenant/
-│   │
-│   ├── routes/
-│   ├── services/
-│   ├── hooks/
-│   ├── contexts/
-│   ├── utils/
-│   ├── types/
-│   ├── constants/
-│   ├── styles/
-│   ├── App.tsx
-│   └── main.tsx
+├── backend/
+│   └── app/
+│       ├── api/
+│       ├── core/
+│       ├── services/
+│       └── main.py
 │
 ├── docs/
 │   ├── SUPERADMIN_USER_MANUAL.md

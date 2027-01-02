@@ -3,6 +3,23 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { createEnquirySchema } from "./domain";
 
+function apiBaseUrl(): string {
+  return (
+    process.env.VITE_API_BASE_URL ||
+    process.env.API_BASE_URL ||
+    "http://localhost:8000"
+  ).replace(/\/+$/, "");
+}
+
+async function fetchApi<T>(path: string): Promise<T> {
+  const response = await fetch(path, { signal: AbortSignal.timeout(15_000) });
+  if (!response.ok) {
+    const body = (await response.json().catch(() => null)) as { detail?: string } | null;
+    throw new Error(body?.detail ?? "The request could not be completed.");
+  }
+  return response.json() as Promise<T>;
+}
+
 const searchVenuesInput = z.object({
   q: z.string().optional(),
   locality: z.string().optional(),
@@ -19,93 +36,29 @@ export const listPublishedVenues = createServerFn({ method: "GET" })
     searchVenuesInput.parse(data ?? {}),
   )
   .handler(async ({ data }) => {
-    const { createServerPublicClient } = await import("./venuza.server");
-    const supabase = createServerPublicClient();
-
-    let query = supabase
-      .from("venues")
-      .select(
-        "id, name, slug, description, venue_type, event_types, min_capacity, max_capacity, currency_code, indicative_price_min, indicative_price_max, cover_image_key, is_featured, branch_id, business_id, branches(id, name, locality, city, address_line_1), businesses(id, display_name, verification_status), venue_amenities(amenity_id, amenities(id, code, name))",
-      )
-      .eq("publication_status", "published")
-      .order("is_featured", { ascending: false })
-      .order("created_at", { ascending: false })
-      .limit(50);
-
-    if (data.venue_type && data.venue_type !== "all") {
-      query = query.eq("venue_type", data.venue_type);
-    }
-    if (data.featured_only) {
-      query = query.eq("is_featured", true);
-    }
-    if (data.min_guests && data.min_guests > 0) {
-      query = query.gte("max_capacity", data.min_guests);
-    }
-    if (data.max_price && data.max_price > 0) {
-      query = query.lte("indicative_price_min", data.max_price);
-    }
-
-    const { data: rows, error } = await query;
-    if (error) throw new Error(error.message);
-
-    const qLower = data.q?.trim().toLowerCase() ?? "";
-    const locLower = data.locality && data.locality !== "all" ? data.locality.toLowerCase() : "";
-    const eventType = data.event_type && data.event_type !== "all" ? data.event_type : "";
-    const amenityCode = data.amenity_code && data.amenity_code !== "all" ? data.amenity_code : "";
-
-    return (rows ?? []).filter((v) => {
-      if (v.businesses?.verification_status !== "approved") return false;
-      if (locLower && (v.branches?.locality ?? "").toLowerCase() !== locLower) return false;
-      if (eventType && !v.event_types.includes(eventType)) return false;
-      if (amenityCode) {
-        const hasAmenity = (v.venue_amenities ?? []).some((va) => va.amenities?.code === amenityCode);
-        if (!hasAmenity) return false;
-      }
-      if (qLower) {
-        const hay = [
-          v.name,
-          v.description,
-          v.venue_type,
-          v.branches?.locality ?? "",
-          v.branches?.city ?? "",
-          v.businesses?.display_name ?? "",
-        ]
-          .join(" ")
-          .toLowerCase();
-        if (!hay.includes(qLower)) return false;
-      }
-      return true;
-    });
+    const params = new URLSearchParams();
+    if (data.q) params.set("q", data.q);
+    if (data.locality) params.set("locality", data.locality);
+    if (data.venue_type) params.set("venue_type", data.venue_type);
+    if (data.event_type) params.set("event_type", data.event_type);
+    if (data.featured_only) params.set("featured_only", "true");
+    const suffix = params.size > 0 ? `?${params.toString()}` : "";
+    return fetchApi(`${apiBaseUrl()}/api/v1/marketplace/venues${suffix}`);
   });
 
 export const getPublishedVenueBySlug = createServerFn({ method: "GET" })
   .inputValidator((data: { slug: string }) => z.object({ slug: z.string().min(1) }).parse(data))
   .handler(async ({ data }) => {
-    const { createServerPublicClient } = await import("./venuza.server");
-    const supabase = createServerPublicClient();
-
-    const { data: venue, error } = await supabase
-      .from("venues")
-      .select(
-        "id, name, slug, description, venue_type, event_types, min_capacity, max_capacity, currency_code, indicative_price_min, indicative_price_max, cover_image_key, is_featured, publication_status, branch_id, business_id, branches(id, name, locality, address_line_1, city, state, postal_code, phone), businesses(id, display_name, legal_name, verification_status), venue_amenities(amenities(id, code, name, category)), venue_packages(id, name, description, price_amount, currency_code, guest_limit, active), availability_blocks(id, start_date, end_date, block_type, note)",
-      )
-      .eq("slug", data.slug)
-      .eq("publication_status", "published")
-      .maybeSingle();
-
-    if (error) throw new Error(error.message);
-    if (!venue) return null;
-    return venue;
+    try {
+      return await fetchApi(`${apiBaseUrl()}/api/v1/marketplace/venues/${encodeURIComponent(data.slug)}`);
+    } catch (error) {
+      if (error instanceof Error && error.message === "Venue not found") return null;
+      throw error;
+    }
   });
 
 export const listPublicCatalog = createServerFn({ method: "GET" }).handler(async () => {
-  const { createServerPublicClient } = await import("./venuza.server");
-  const supabase = createServerPublicClient();
-  const [{ data: amenities }, { data: plans }] = await Promise.all([
-    supabase.from("amenities").select("id, code, name, category").eq("active", true).order("name"),
-    supabase.from("subscription_plans").select("*").eq("active", true).order("sort_order"),
-  ]);
-  return { amenities: amenities ?? [], plans: plans ?? [] };
+  return fetchApi(`${apiBaseUrl()}/api/v1/marketplace/catalog`);
 });
 
 export const getMyAccountContext = createServerFn({ method: "GET" })
